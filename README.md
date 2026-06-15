@@ -105,24 +105,25 @@ Use this flow while editing templates, Tailwind classes, or theme assets:
 ```bash
 pnpm install
 pnpm build
-mvn clean package
+pnpm build:jar
 docker compose up --build
 ```
 
 `pnpm build` regenerates the compiled Tailwind CSS and updates the hashed asset references under `theme/keywind/login/resources/dist`. Run it whenever you add or rename Tailwind classes in FreeMarker templates or update `tailwind.config.js`.
 
-`mvn clean package` runs the FreeMarker template test suite and packages the theme sources into a JAR.
+`pnpm build:jar` packages `META-INF/` and `theme/` into a deployable JAR at `out/keywind.jar`.
 
 `docker compose up --build` starts Keycloak with the local theme mounted from this repository and rebuilds the container image so custom providers from `plugins/` are baked in.
 
+To also run the FreeMarker template test suite, use `mvn clean package` instead of (or in addition to) `pnpm build:jar`.
+
 ## Production
 
-Before creating a deployable artifact, run the same build and validation steps:
+Before creating a deployable artifact, run the same build and packaging steps:
 
 ```bash
 pnpm build
-mvn clean package
-docker compose up --build
+pnpm build:jar
 ```
 
 For production use, make sure the generated theme assets are committed or packaged with your release, and use the Docker image built by Compose so provider JARs are installed during the Keycloak image build.
