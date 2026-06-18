@@ -1,4 +1,4 @@
-FROM quay.io/keycloak/keycloak:26.5.0 as builder
+FROM quay.io/keycloak/keycloak:26.6.3 as builder
 
 # Add custom provider JARs before the build
 ADD --chown=keycloak:keycloak --chmod=644 ./plugins/ /opt/keycloak/providers/
@@ -7,7 +7,7 @@ ADD --chown=keycloak:keycloak --chmod=644 ./plugins/ /opt/keycloak/providers/
 RUN /opt/keycloak/bin/kc.sh build
 
 # Final stage
-FROM quay.io/keycloak/keycloak:26.5.0
+FROM quay.io/keycloak/keycloak:26.6.3
 
 # Copy built artifacts from builder
 COPY --from=builder /opt/keycloak/lib /opt/keycloak/lib

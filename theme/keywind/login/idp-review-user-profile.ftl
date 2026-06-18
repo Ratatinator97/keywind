@@ -18,7 +18,7 @@
   <#elseif section="form">
     <@form.kw action=url.loginAction method="post">
         <@input.kw
-          hidden=((user.email)!''?has_content)
+          hidden=((user.email)!'')?has_content
           autocomplete="email"
           invalid=messagesPerField.existsError("email")
           label=msg("email")
@@ -29,7 +29,7 @@
         />
   
       <@input.kw
-        hidden=((user.firstName)!''?has_content)
+        hidden=((user.firstName)!'')?has_content
         autocomplete="given-name"
         autofocus=true
         invalid=messagesPerField.existsError("firstName")
@@ -40,7 +40,7 @@
         value=(user.firstName)!''
       />
       <@input.kw
-        hidden=((user.lastName)!''?has_content)
+        hidden=((user.lastName)!'')?has_content
         autocomplete="family-name"
         invalid=messagesPerField.existsError("lastName")
         label=msg("lastName")

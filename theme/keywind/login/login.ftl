@@ -22,7 +22,7 @@
     </div>
     <div id="kw-logo-migration" style="display:none;">
       <div class="flex flex-col items-center gap-2">
-        <img src="${url.resourcesPath}/dist/logo-pictalk.png" alt="Pic'Talk" style="max-width: 200px; height: auto;" />
+        <img src="${url.resourcesPath}/img/logo_compressed.png" alt="Pic'Talk" style="max-width: 200px; height: auto;" />
       </div>
       ${msg("loginAccountTitle")}
     </div>
