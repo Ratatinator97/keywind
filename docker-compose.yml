@@ -10,9 +10,13 @@ services:
     environment:
       KEYCLOAK_ADMIN: keycloak
       KEYCLOAK_ADMIN_PASSWORD: password
-      KC_LOG_LEVEL: INFO,com.pictalk.keycloak:DEBUG
+      KC_BOOTSTRAP_ADMIN_USERNAME: keycloak
+      KC_BOOTSTRAP_ADMIN_PASSWORD: password
+      KC_LOG_LEVEL: INFO,com.pictalk.keycloak:DEBUG,org.keycloak.models.workflow:DEBUG
     command:
       - start-dev
+      - --features=workflows
+      - --spi-events-listener-workflow-event-listener-step-runner-task-interval=10s
       - --spi-theme-static-max-age=-1
       - --spi-theme-cache-themes=false
       - --spi-theme-cache-templates=false

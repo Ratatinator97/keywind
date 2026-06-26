@@ -1,0 +1,33 @@
+name: rgpd-inactive-user-deletion
+on: user-authenticated
+concurrency:
+  restart-in-progress: true
+if: not has-user-attribute(email=*@pictalk.org) and not has-role(admin)
+steps:
+  - uses: notify-user
+    after: 180d
+    with:
+      subject: workflowInactive6mSubject
+      message: workflowInactive6mBody
+  - uses: notify-user
+    after: 153d
+    with:
+      subject: workflowInactive1mSubject
+      message: workflowInactive1mBody
+  - uses: notify-user
+    after: 21d
+    with:
+      subject: workflowInactive1wSubject
+      message: workflowInactive1wBody
+  - uses: notify-user
+    after: 7d
+    with:
+      subject: workflowInactive1dSubject
+      message: workflowInactive1dBody
+  - uses: notify-user
+    after: 23h
+    with:
+      subject: workflowDeletedSubject
+      message: workflowDeletedBody
+  - uses: delete-user
+    after: 1h

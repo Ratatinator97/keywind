@@ -3,8 +3,8 @@ FROM quay.io/keycloak/keycloak:26.6.3 as builder
 # Add custom provider JARs before the build
 ADD --chown=keycloak:keycloak --chmod=644 ./plugins/ /opt/keycloak/providers/
 
-# Run the build command
-RUN /opt/keycloak/bin/kc.sh build
+# Run the build command with workflows feature enabled
+RUN /opt/keycloak/bin/kc.sh build --features=workflows
 
 # Final stage
 FROM quay.io/keycloak/keycloak:26.6.3
