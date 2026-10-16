@@ -20,20 +20,15 @@
         formValid: false,
         validateForm() {
           if (this.step === 1) {
-            const inputs = document.querySelectorAll('input[required]');
-            const password = document.getElementById('password')?.value || '';
+            const inputs = this.$refs.step1.querySelectorAll('input[required]');
+            const passwordInput = document.getElementById('password');
+            const password = passwordInput?.value || '';
             const passwordConfirm = document.getElementById('password-confirm')?.value || '';
-            const passwordsMatch = password === passwordConfirm && password !== '';
-            
-            const inputsValid = Array.from(inputs).every(input => {
-              const inputComponent = input.closest('[x-data]');
-              if (!inputComponent) return input.value.length > 0;
-              
-              const errorState = inputComponent.__x?.data?.error ?? false;
-              return !errorState && input.value.length > 0;
-            });
-            
-            this.formValid = inputsValid && passwordsMatch;
+            // Same rules as the indicators under the field and the realm's password policy.
+            const passwordValid = !passwordInput || (password.length >= 8 && /[A-Z]/.test(password) && /[0-9]/.test(password) && password === passwordConfirm);
+            const inputsValid = Array.from(inputs).every(input => input.checkValidity());
+
+            this.formValid = inputsValid && passwordValid;
           } else if (this.step === 2) {
             const sourceMedium = document.querySelector('select[name=\'sourceMedium\']')?.value;
             const userType = document.querySelector('select[name=\'userType\']')?.value;
@@ -52,7 +47,7 @@
             <div x-show="step ===2" class="h-full grow rounded-sm bg-primary-600"></div>
             <div x-show="step ===1" class="h-full grow rounded-sm bg-gray-200"></div>
           </div>
-          <div x-show="step === 1">
+          <div x-show="step === 1" x-ref="step1">
             <div class="min-h-72">
               <@input.kw
                 autocomplete="given-name"

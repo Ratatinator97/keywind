@@ -19,8 +19,8 @@
   rest...
 >
 <#if !hidden>
-  <div x-data="{ 
-    value: '', 
+  <div x-data="{
+    value: $el.querySelector('input')?.value ?? '',
     error: false,
     errorMessage: '',
     dirty: false,
@@ -93,6 +93,11 @@
             </div>
           </button>
         </div>
+        <#-- The server's error stays until the user edits the field, then the live check takes over. -->
+        <p x-cloak x-show="dirty && error" x-text="errorMessage" class="mt-1 text-xs text-red-600"></p>
+        <#if invalid && message?has_content>
+          <p x-show="!dirty" class="mt-1 text-xs text-red-600">${message?no_esc}</p>
+        </#if>
       <#else>
         <input
           <#if autofocus>autofocus</#if>
