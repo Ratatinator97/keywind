@@ -21,10 +21,10 @@
       <#if oauth.clientScopesRequested??>
         <#list oauth.clientScopesRequested as clientScope>
           <li>
-            <#if !clientScope.dynamicScopeParameter??>
+            <#if !clientScope.parameterizedScopeParameter??>
               ${advancedMsg(clientScope.consentScreenText)}
             <#else>
-              ${advancedMsg(clientScope.consentScreenText)}: <b>${clientScope.dynamicScopeParameter}</b>
+              ${advancedMsg(clientScope.consentScreenText)}: <b>${clientScope.parameterizedScopeParameter}</b>
             </#if>
           </li>
         </#list>
