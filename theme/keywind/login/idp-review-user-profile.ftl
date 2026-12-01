@@ -6,8 +6,8 @@
 <#import "components/atoms/link.ftl" as link>
 <#import "components/atoms/select.ftl" as select>
 <#import "components/atoms/checkbox.ftl" as checkbox>
-<#assign termsUrl = "https://www.pictalk.org/" + (lang)!"en" + "/terms-of-use">
-<#assign privacyUrl = "https://www.pictalk.org/" + (lang)!"en" + "/privacy-policy">
+<#assign termsUrl = "https://www.pictalk.org/" + ((lang)!"en") + "/terms-of-use/">
+<#assign privacyUrl = "https://www.pictalk.org/" + ((lang)!"en") + "/privacy-policy/">
 <@layout.registrationLayout
   displayMessage=messagesPerField.exists('global')
   displayRequiredFields=false;
@@ -59,26 +59,11 @@
         {"value": "friend", "label": msg("friend")},
         {"value": "other", "label": msg("other")}
         ] />
-      <@select.kw
-        label=msg("userType")
-        name="userType"
-        required=true
-        options=[
-        {"value": "parent", "label": msg("parent")},
-        {"value": "liberal", "label": msg("liberal")},
-        {"value": "structure", "label": msg("structure")},
-        {"value": "school", "label": msg("school")},
-        {"value": "other", "label": msg("other")}
-        ] />
       <input type="hidden" id="user.attributes.locale" name="user.attributes.locale" value="${(lang)!"en"}">
       <@checkbox.kw
         label=msg("termsAccepted", "<a href='" + termsUrl + "' target='_blank' class='text-primary-600 hover:underline'>" + msg("terms") + "</a>" , "<a href='" + privacyUrl + "' target='_blank' class='text-primary-600 hover:underline'>" + msg("privacy") + "</a>" )
         name="termsAccepted"
         required=true />
-      <@checkbox.kw
-        label=msg("marketingOptIn")
-        name="marketingOptIn"
-        checked=true />
       <@checkbox.kw
         label=msg("analyticsConsent")
         name="analyticsConsent"
